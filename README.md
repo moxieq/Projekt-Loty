@@ -1,9 +1,9 @@
 Projekt Loty
 
 Język	Gdzie używamy?	Zastosowanie
-TypeScript	Angular (frontend)	Interfejs użytkownika
-HTML	Angular (frontend)	Struktura strony
-CSS	Angular (frontend)	Stylizacja
+TypeScript	React (frontend)	Interfejs użytkownika
+HTML	React (frontend)	Struktura strony
+CSS	React (frontend)	Stylizacja
 JavaScript	Electron.js (desktop)	Uruchomienie aplikacji desktopowej
 Python	FastAPI (backend)	Obsługa API i logiki
 SQL	SQLite/PostgreSQL	Przechowywanie danych
