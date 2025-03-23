@@ -1,0 +1,114 @@
+.navbar {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.navbar-brand {
+  float: left;
+  padding-left: 50px;
+  letter-spacing: 1px;
+  font-size: 21px;
+}
+#container1 {
+  float: right;
+  padding-left: 710px;
+}
+a {
+  font-family: Impact, 'fantasy';
+}
+body {
+  background-image: url("/img1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: 100px;
+  height: 30vh;
+  margin: 0;
+}
+#tekst1 {
+  font-size: 50px; 
+  margin-left: 150px;
+  margin-top: 100px;
+}
+#tekst2 {
+  font-weight: lighter;
+}
+#tekst3 {
+  font-size: 75px; 
+  font-weight: bolder;
+}
+.box {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+.box2 {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+  width: 200px;
+  margin-left: 10px;
+}
+.box3 {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: none;
+  width: 200px;
+}
+.box4 {
+  font-size: 20px;
+  background: black;
+  color: white;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: rgb(82, 82, 82) 1px solid;
+  width: 310px;
+  height: 110px;
+  text-align: center;
+}
+.box4:hover {
+  background-color: rgb(22, 22, 22);
+  font-size: 22px;
+}
+#container2 {
+  margin-left: 150px;
+}
+#container3 {
+  display: flex;
+  flex-direction: row;
+  margin-left: 140px;
+}
+#szukaj {
+  background: black;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-left: 10px;
+  border: none;
+  color: white;
+}
+#container5 {
+  display: flex;
+  flex-direction: row;
+  margin-top: -3px;
+}
+.pole {
+  border: none;
+  background-color: none;
+}
