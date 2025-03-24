@@ -19,4 +19,4 @@ cd C:\xampp\htdocs\programowanie\ProjektLoty\frontend
 npm start
 
 cd C:\xampp\htdocs\programowanie\ProjektLoty
-npm run electron
+npm run electron 
