@@ -1,0 +1,13 @@
+{
+  "name": "projektloty",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "electron": "electron .",
+    "build": "react-scripts build"
+  },
+  "devDependencies": {
+    "electron": "^35.0.3"
+  }
+}
