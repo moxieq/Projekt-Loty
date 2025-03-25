@@ -46,7 +46,7 @@ require "connect.php";
                     <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
                     <label class="form-check-label" for="flexSwitchCheckDefault"></label>
                   </div>
-
+ 
                 <button type="submit" class="btn btn-outline-dark">Zarejestruj się!</button>
             </form>           
 <a href="login.php">Zaloguj się</a>

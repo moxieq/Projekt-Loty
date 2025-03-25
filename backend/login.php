@@ -11,5 +11,5 @@ require "connect.php";
 <body>
     <a href="http://localhost:3000/">Wróć</a>
     <a href="rejestracja.php">Rejestracja</a>
-</body>
+</body> 
 </html>
