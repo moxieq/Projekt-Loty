@@ -8,5 +8,4 @@ const App = () => {
     </div>
   );
 }
-
 export default App;  // To jest poprawny eksport domyślny

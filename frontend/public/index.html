@@ -39,6 +39,9 @@
             <path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/>
           </svg>
         </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#container1" aria-controls="container1" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
         <div id="container1" class="collapse navbar-collapse">
           <ul class="navbar-nav">
             <li class="nav-item">
@@ -101,28 +104,8 @@
       <h1 id="tekst1"><span id="tekst2">GDZIE CHCESZ</span><br><span id="tekst3">POLECIEĆ?</span></h1><br>
       
       <div id="root"></div><br>
-      
-      <div id="container3">
-        <div id="gdzie" class="box2"><strong>GDZIE?</strong><input type="text" class="pole" placeholder="Twój Kierunek" id="twojKierunek"></div>
-        <div id="skad" class="box2"><strong>SKĄD?</strong><input type="text" class="pole" placeholder="Lotnisko" id="lotnisko"></div>
-      
-        <div id="odkiedy" class="box2">
-          <strong>OD KIEDY?</strong>
-          <input type="date" class="pole" placeholder="1 Maj 2025">
-        </div>
-        
-        <div id="dokiedy" class="box2">
-          <strong>DO KIEDY?</strong>
-          <input type="date" class="pole" placeholder="5 Maj 2025">
-        </div>
-      
-        <button id="szukaj"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-right">
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-          <path d="M5 12l14 0"/>
-          <path d="M13 18l6 -6"/>
-          <path d="M13 6l6 6"/>
-        </svg></button>
-      </div><br>
+
+      <div id="flight-form-container"></div><br>
       
       <div id="container4">
       
@@ -133,19 +116,21 @@
             <path d="M16 12l-4 -4" />
             <path d="M16 12h-8" />
             <path d="M12 16l4 -4" /></svg></button>
-            <div id="flightStatus"></div> <!-- Tutaj będzie wyświetlany status lotu -->
+            <div id="flightStatus"></div> 
+            <!-- Tutaj będzie wyświetlany status lotu -->
       </div>
       </div>
       
-      </body><br><br><br>
+      <br><br><br>
       
+      <footer>
       <div id="container5">
       
         <div class="box4"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-user">
           <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
           <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
-          <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg><br>Zaloguj się</div>
-      
+          <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg><br><a href="http://localhost/programowanie/projektLoty/backend/login.php">Zaloguj się</a></div>
+       
         <div class="box4"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-users">
           <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
           <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
@@ -166,4 +151,6 @@
           <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
           <path d="M18.364 5.636l-12.728 12.728" /></svg><br>Odwołaj Lot</div>
       </div>
+    </footer>
+  </body>
 </html>
