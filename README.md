@@ -13,10 +13,16 @@ PHP	Backend (dodatkowe API)	Logowanie użytkowników / rezerwacje
 https://www.kayak.com/flights?msockid=3509ee7cd94a66463cd4fc55d85467fe
 
 
-
+tspmo@gmail.com
+ts1234
 
 cd C:\xampp\htdocs\programowanie\ProjektLoty\frontend 
 npm start
 
 cd C:\xampp\htdocs\programowanie\ProjektLoty
 npm run electron 
+
+
+TODO
+
+wroc na strone gl w rejestracji
