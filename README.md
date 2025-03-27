@@ -26,3 +26,18 @@ npm run electron
 TODO
 
 wroc na strone gl w rejestracji
+
+
+
+ProjektLoty
+-frontend (react) - public
+                  - src - img - img1.jpg, img2.jpg, img3.jpg 
+                        -app.js
+                        -app.test.js
+                        -flightform.js
+                        -flightoptions.js
+                        -imagerotator.js
+                        -index.css
+-backend
+-styles
+-scripts

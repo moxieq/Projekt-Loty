@@ -1,11 +1,11 @@
 body {
-    background-image: url("../img/img7.jpg");
+    background-image: url("../img/img8.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     margin: 0;
     overflow-y: hidden;
-    min-height: 100vh; 
+    min-height: 80vh; 
 }
 #container1 {
   background: rgba(255, 255, 255, 0.2);
@@ -20,7 +20,7 @@ body {
   width: auto;
   height: auto;
   margin: 0 auto;
-  margin-top: 140px;
+  margin-top: 170px;
 }
 .input-group, .form-check {
     margin-left: 190px;

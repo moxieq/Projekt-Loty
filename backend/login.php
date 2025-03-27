@@ -1,6 +1,42 @@
 <?php
+session_start();
 require "connect.php";
+
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST['email']);
+    $password = trim($_POST['haslo']);
+
+    if (empty($email) || empty($password)) {
+        $error = "Wszystkie pola są wymagane";
+    } else {
+        $stmt = $conn->prepare("SELECT id_uzytkownika, haslo FROM uzytkownicy WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            $stmt->bind_result($id_uzytkownika, $hashedPassword);
+            $stmt->fetch();
+
+            if (password_verify($password, $hashedPassword)) {
+                $_SESSION['id_uzytkownika'] = $id_uzytkownika;
+                $_SESSION['email'] = $email;
+                echo "<script>alert('Zalogowano pomyślnie!'); window.location.href='dashboard.php';</script>";
+                exit();
+            } else {
+                $error = "Nieprawidłowe hasło";
+            }
+        } else {
+            $error = "Nie znaleziono użytkownika z tym e-mailem";
+        }
+        $stmt->close();
+    }
+    $conn->close();
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
