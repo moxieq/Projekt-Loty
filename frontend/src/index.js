@@ -1,9 +1,13 @@
 import React, { useEffect } from 'react';
-import ReactDOM from 'react-dom/client';
+import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
-import FlightForm from './FlightForm'; // Importuj komponent formularza lotu
+import Navbar from './Navbar';
+import FlightOptions from './FlightOptions';
+import FlightForm from './FlightForm';  // Zaimportuj FlightForm
+import reportWebVitals from './reportWebVitals'; // Zaimportuj reportWebVitals
+import FlightStatus from './FlightStatus';
+import Footer from './Footer'; 
 
 function Main() {
   useEffect(() => {
@@ -12,22 +16,33 @@ function Main() {
     }
   }, []);
 
-  return <App />; // Renderowanie App, które zawiera FlightOptions
+  return <App />;
 }
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <Main />
-  </React.StrictMode>
-);
+// Renderowanie Navbar w obu kontenerach
+const navbarContainer = document.getElementById('navbar-container');
+if (navbarContainer) {
+  ReactDOM.createRoot(navbarContainer).render(<Navbar />);
+}
 
-// Renderowanie formularza lotu w osobnym elemencie
-const flightFormRoot = ReactDOM.createRoot(document.getElementById('flight-form-container'));
-flightFormRoot.render(
-  <React.StrictMode>
-    <FlightForm />
-  </React.StrictMode>
-);
+const flightOptionsContainer = document.getElementById('flight-options-container');
+if (flightOptionsContainer) {
+  ReactDOM.createRoot(flightOptionsContainer).render(<FlightOptions />);
+}
 
+const flightFormContainer = document.getElementById('flight-form-container'); // Dodaj kontener dla FlightForm
+if (flightFormContainer) {
+  ReactDOM.createRoot(flightFormContainer).render(<FlightForm />);  // Renderowanie FlightForm
+}
+
+const flightStatus = document.getElementById('flight-status'); // Dodaj kontener dla FlightForm
+if (flightStatus) {
+  ReactDOM.createRoot(flightStatus).render(<FlightStatus/>);  // Renderowanie FlightForm
+}
+
+const footer = document.getElementById('footer'); // Dodaj kontener dla FlightForm
+if (footer) {
+  ReactDOM.createRoot(footer).render(<Footer/>);  // Renderowanie FlightForm
+}
+// Monitorowanie wydajności (opcjonalne)
 reportWebVitals();

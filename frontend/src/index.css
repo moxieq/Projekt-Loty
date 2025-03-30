@@ -11,6 +11,8 @@
   padding-left: 50px;
   letter-spacing: 1px;
   font-size: 21px;
+  display: flex;
+  align-items: center;
 }
 #container1 {
   float: right;
@@ -20,11 +22,11 @@ a {
   font-family: Impact, 'fantasy';
 }
 body {
-  background-image: url("img/img1.jpg");
+  background-image: url("img/img4.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 100vh;
+  height: 120vh;
   margin: 0;
   overflow-y: hidden;
 }
@@ -117,6 +119,9 @@ body {
   display: flex;
   flex-direction: row;
 }
+.electron-app #container5 {
+  margin-top: 35px;
+}
 .pole {
   border: none;
   background: rgba(255, 255, 255, 0.2);
@@ -125,7 +130,6 @@ body {
   padding: 10px 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-
 /* Styl do wersji desktopowej */
 .electron-app #container5 {
   margin-top: 30px;
