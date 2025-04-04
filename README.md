@@ -5,9 +5,7 @@ TypeScript	React (frontend)	Interfejs użytkownika
 HTML	React (frontend)	Struktura strony
 CSS	React (frontend)	Stylizacja
 JavaScript	Electron.js (desktop)	Uruchomienie aplikacji desktopowej
-Python	FastAPI (backend)	Obsługa API i logiki
-SQL	SQLite/PostgreSQL	Przechowywanie danych
-WebSockets	Python	Powiadomienia o zmianach cen lotów
+SQL	Przechowywanie danych
 PHP	Backend (dodatkowe API)	Logowanie użytkowników / rezerwacje
 
 https://www.kayak.com/flights?msockid=3509ee7cd94a66463cd4fc55d85467fe
@@ -26,6 +24,9 @@ npm run electron
 TODO
 
 wroc na strone gl w rejestracji
+zmien img w panel
+edytowanie danych w uzyt
+dodac * w input
 
 
 

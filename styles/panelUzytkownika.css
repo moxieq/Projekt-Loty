@@ -1,0 +1,56 @@
+body {
+    background-image: url("../img/img7.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+    overflow-y: hidden;
+}
+.panel {
+    max-width: 500px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    text-align: center;
+    padding-bottom: 20px;
+}
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+.input-file {
+    display: none;
+}
+.upload-btn {
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 10px;
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.btn-logout {
+    background: #dc3545;
+    border: none;
+}
+p a {
+    text-decoration: none;
+}
+h2 {
+    font-family: Impact, 'fantasy';
+    letter-spacing: 1px;
+}
+.tekst1 {
+    color: white;
+}
+.tekst2 {
+    margin-top: -10px !important;
+    font-family: Impact, 'fantasy';
+    color: rgb(44, 44, 44);
+    letter-spacing: 1px;
+}

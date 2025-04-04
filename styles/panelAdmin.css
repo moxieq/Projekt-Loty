@@ -1,0 +1,109 @@
+body {
+    background-image: url("../img/img2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+    overflow-y: hidden;
+}
+.container-fluid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+h1 {
+    color: #fff;
+    font-size: 36px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: Impact, 'fantasy';
+    letter-spacing: 1px;
+}
+h2 {
+    color: #d1ecf1;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+table {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    border-collapse: collapse;
+    opacity: 0.85;
+    overflow: auto;
+}
+table th {
+    background-color: rgba(0, 123, 255, 0.8);
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+}
+table td {
+    text-align: center;
+    padding: 12px;
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: #333;
+}
+table tr:hover {
+    background-color: rgba(0, 123, 255, 0.3);
+}
+table .btn-danger {
+    background-color: rgba(220, 53, 69, 0.8);
+    border-color: rgba(220, 53, 69, 0.8);
+    color: white;
+}
+table .btn-danger:hover {
+    background-color: rgba(220, 53, 69, 1);
+    border-color: rgba(220, 53, 69, 1);
+}
+form {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+input, button {
+    border-radius: 10px;
+    font-size: 16px;
+}
+input[type="text"], input[type="email"] {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+button {
+    background-color: rgba(0, 123, 255, 0.8);
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover {
+    background-color: rgba(0, 123, 255, 1);
+}
+.alert {
+    margin-top: 20px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.8);
+    color: white;
+}
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.8);
+    color: white;
+}
+#tekst {
+    color: white;
+}

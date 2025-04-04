@@ -11,32 +11,57 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($email) || empty($password)) {
         $error = "Wszystkie pola są wymagane";
     } else {
-        $stmt = $conn->prepare("SELECT id_uzytkownika, haslo FROM uzytkownicy WHERE email = ?");
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $stmt->store_result();
-
-        if ($stmt->num_rows > 0) {
-            $stmt->bind_result($id_uzytkownika, $hashedPassword);
-            $stmt->fetch();
-
-            if (password_verify($password, $hashedPassword)) {
-                $_SESSION['id_uzytkownika'] = $id_uzytkownika;
-                $_SESSION['email'] = $email;
-                echo "<script>alert('Zalogowano pomyślnie!'); window.location.href='dashboard.php';</script>";
-                exit();
-            } else {
-                $error = "Nieprawidłowe hasło";
-            }
+        if ($email == 'admin@admin.com') {
+            $_SESSION['email'] = $email;
+            $_SESSION['rola'] = 'administrator';
+            echo "<script>alert('Zalogowano jako administrator!'); window.location.href='panelAdmin.php';</script>";
+            exit();
         } else {
-            $error = "Nie znaleziono użytkownika z tym e-mailem";
+            $stmt = $conn->prepare("SELECT id_uzytkownika, haslo FROM uzytkownicy WHERE email = ?");
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+            $stmt->store_result();
+
+            if ($stmt->num_rows > 0) {
+                $stmt->bind_result($id_uzytkownika, $hashedPassword);
+                $stmt->fetch();
+                if (password_verify($password, $hashedPassword)) {
+                    $_SESSION['id_uzytkownika'] = $id_uzytkownika;
+                    $_SESSION['email'] = $email;
+                    $_SESSION['rola'] = 'uzytkownik';
+                    echo "<script>alert('Zalogowano!'); window.location.href='panelUzytkownika.php';</script>";
+                    exit();
+                } else {
+                    $error = "Nieprawidłowe hasło";
+                }
+            } else {
+                $stmt = $conn->prepare("SELECT id_pracownika, haslo FROM pracownicy WHERE email = ?");
+                $stmt->bind_param("s", $email);
+                $stmt->execute();
+                $stmt->store_result();
+
+                if ($stmt->num_rows > 0) {
+                    $stmt->bind_result($id_pracownika, $hashedPassword);
+                    $stmt->fetch();
+                    if (password_verify($password, $hashedPassword)) {
+                        $_SESSION['id_pracownika'] = $id_pracownika;
+                        $_SESSION['email'] = $email;
+                        $_SESSION['rola'] = 'pracownik';
+                        echo "<script>alert('Zalogowano jako pracownik!'); window.location.href='panelPracownika.php';</script>";
+                        exit();
+                    } else {
+                        $error = "Nieprawidłowe hasło";
+                    }
+                } else {
+                    $error = "Nie znaleziono użytkownika ani pracownika z tym e-mailem";
+                }
+            }
+            $stmt->close();
         }
-        $stmt->close();
     }
     $conn->close();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -50,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </head>
 <body><div id="container1" class="container-sm">
-            <a href="" id="wroc"><svg  xmlns="http://www.w3.org/2000/svg"  width="35"  height="35"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-circle-arrow-left">
+            <a href="http://localhost:3000/" id="wroc"><svg  xmlns="http://www.w3.org/2000/svg"  width="35"  height="35"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-circle-arrow-left">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                 <path d="M12 21a9 9 0 1 0 0 -18a9 9 0 0 0 0 18" />
                 <path d="M8 12l4 4" />
@@ -77,7 +102,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
                 <button type="submit" class="btn btn-dark">Zaloguj się</button><br>        
             <a href="rejestracja.php"id="wroc">Nie mam konta</a><br>
-            <a href="http://localhost:3000/" id="wroc">Wróć</a>
             </form>   
     </div> 
 </body> 
