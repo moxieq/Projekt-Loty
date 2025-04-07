@@ -12,7 +12,7 @@ const FlightForm = () => {
   }, []);
 
   return (
-    <form action="" method="POST">
+    <form action="http://localhost/programowanie/projektLoty/frontend/public/szukajLotow.php" method="POST">
       <div id="container3">
         <div id="gdzie" className="box2">
           <strong>GDZIE?</strong>

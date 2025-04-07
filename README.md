@@ -10,6 +10,8 @@ PHP	Backend (dodatkowe API)	Logowanie użytkowników / rezerwacje
 
 https://www.kayak.com/flights?msockid=3509ee7cd94a66463cd4fc55d85467fe
 
+etos@gmail.com
+etos1 
 
 tspmo@gmail.com
 ts1234
@@ -27,6 +29,11 @@ wroc na strone gl w rejestracji
 zmien img w panel
 edytowanie danych w uzyt
 dodac * w input
+loty
+dodawanie lotow, usuwanie uzyt, odp na pyt - pracownik
+bilety
+alert w logowaniu
+tabler
 
 
 
