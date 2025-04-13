@@ -7,13 +7,13 @@ body {
     margin: 0;
 }
 #container {
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 20px;
     padding: 30px 40px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    width: 70%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
     height: 600px;
     margin: auto;
     color: #fff;
@@ -26,7 +26,7 @@ img {
     margin-bottom: 20px;
     border: 2px solid black;
     margin-top: -60px;
-    margin-left: 29px;
+    margin-left: 50px;
 }
 #tekst1 {
     font-size: 24px;
@@ -60,23 +60,50 @@ img {
     float: left;
 }
 #right-container {
-    width: 65%;
+    max-width: 65%;
+    width: 100%;
     float: right;
     color: black;
 }
-.nav-tabs {
-    margin-bottom: 20px;
+.tab-pane {
+    text-align: center;
 }
-.nav-link {
+.tab-content {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 470px;
+    max-height: 470px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    color: black;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    overflow-y: auto !important;
+}
+.tab-pane h4 {
+    margin-bottom: 15px;
     font-family: 'Impact', 'fantasy';
     letter-spacing: 1px;
 }
-.tab-content {
-    padding: 20px;
-    background-color: rgba(255, 255, 255, 0.75);
-    border-radius: 10px;
+.nav-link.active{
+    font-family: 'Impact', 'fantasy';
+    letter-spacing: 1px;
 }
-.nav-link.active {
-    background-color: black !important;
-    color: white !important;
+#right-container button {
+    color: black;
+}
+.pole1, .pole2 {
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.pole2 {
+    width: 500px;
 }
