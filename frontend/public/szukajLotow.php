@@ -15,18 +15,40 @@ $gdzie = $_POST['gdzie'] ?? '';
 $odkiedy = $_POST['odkiedy'] ?? '';
 $dokiedy = $_POST['dokiedy'] ?? '';
 
-$sql = "SELECT * FROM loty 
-        WHERE lotniskoWylotu1 LIKE ? 
-          AND lotniskoPrzylotu1 LIKE ?
-          AND dataWylotu1 BETWEEN ? AND ?";
-$stmt = $conn->prepare($sql);
+$sql = "SELECT * FROM loty WHERE 
+  (
+    lotniskoWylotu1 LIKE ? OR 
+    miasto1 LIKE ? OR 
+    kraj1 LIKE ?
+  ) AND (
+    lotniskoPrzylotu1 LIKE ? OR 
+    miasto2 LIKE ? OR 
+    kraj2 LIKE ?
+  )";
+
+$params = [];
+$types = "ssssss";
 $skadParam = "%$skad%";
 $gdzieParam = "%$gdzie%";
-$stmt->bind_param("ssss", $skadParam, $gdzieParam, $odkiedy, $dokiedy);
+
+$params[] = &$skadParam; // lotniskoWylotu1
+$params[] = &$skadParam; // miasto1
+$params[] = &$skadParam; // kraj1
+$params[] = &$gdzieParam; // lotniskoPrzylotu1
+$params[] = &$gdzieParam; // miasto2
+$params[] = &$gdzieParam; // kraj2
+
+if (!empty($odkiedy) && !empty($dokiedy)) {
+    $sql .= " AND dataWylotu1 BETWEEN ? AND ?";
+    $types .= "ss";
+    $params[] = &$odkiedy;
+    $params[] = &$dokiedy;
+}
+$stmt = $conn->prepare($sql);
+$stmt->bind_param($types, ...$params);
 $stmt->execute();
 $result = $stmt->get_result();
 ?>
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -38,9 +60,30 @@ $result = $stmt->get_result();
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+      .card {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); 
+  border-radius: 20px;
+  padding: 20px;
+  margin: 1.5rem auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row; 
+  max-width: 1200px !important;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; 
+}
+    </style>
 </head>
 <body>
-
 <nav class="navbar navbar-expand-lg navbar-light navbar-transparent">
         <a class="navbar-brand" href="#">MOKHINUR'S AIRLANES 
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plane">
@@ -108,69 +151,69 @@ $result = $stmt->get_result();
             </li>
           </ul>
         </div>
-      </nav>
+      </nav><br>
 
-<div class="container">
-  <h1>Znalezione loty</h1>
-  <div class="row">
-    <?php if ($result->num_rows > 0): ?>
-      <?php while ($row = $result->fetch_assoc()): ?>
-        <div class="col-md-6 col-lg-4">
-          <div class="card glass">
-            <img src="<?= htmlspecialchars($row['imageUrl']) ?>" class="card-img-top lot-image" alt="Samolot">
+      <div class="container">
+    <h1 style="font-family: Impact, 'fantasy'; letter-spacing: 1px; text-align: center;">ZNALEZIONE LOTY</h1>
+    <div class="row">
+        <?php if ($result->num_rows > 0): ?>
+            <?php while ($row = $result->fetch_assoc()): ?>
+              <div class="container">
+    <div class="">
+        <div class="card" data-country="polska">
             <div class="card-body">
-              <h5 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h5>
-              <p class="card-text">
-                Lotnisko: <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
-                Data: <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
-                Czas lotu: <?= $row['czasLotu'] ?><br>
-                Cena (ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
-                Wolne miejsca: <?= $row['wolneMiejsca1'] ?>
-              </p>
-              <a href="#" class="btn btn-primary">Zarezerwuj</a>
+                <h3 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h3>
+                <p class="card-text">
+                    <strong>Lotnisko:</strong> <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
+                    <strong>Data:</strong> <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
+                    <strong>Czas lotu:</strong> <?= $row['czasLotu'] ?><br><br>
+                    <strong>Cena</strong> (Jedna Strona): <?= $row['cenaJednaStrona'] ?> zł |
+                    <strong>Cena</strong> (Dwie Strony): <?= $row['cenaDwieStrony'] ?> zł<br><br>
+                    <strong>Cena</strong> (Klasa Ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
+                    <strong>Cena</strong> (Klasa Biznesowa): <?= $row['cenaKlasaBiznesowa'] ?> zł<br>
+                    <strong>Cena</strong> (Pierwsza Klasa): <?= $row['cenaPierwszaKlasa'] ?> zł<br><br>
+                    <strong>Wolne miejsca:</strong> <?= $row['wolneMiejsca1'] ?>
+                </p>
+                <a href="rezerwuj.php" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
             </div>
-          </div>
         </div>
-      <?php endwhile; ?>
-    <?php else: ?>
-      <script>
-        alert("Brak lotów spełniających Twoje kryteria!");
-      </script>
-      <div class="empty-message">
-        <h3>😔 Brak wyników</h3>
-        <p>Spróbuj zmienić filtry lub…</p>
-        <h4>Zobacz inne oferty ✈️</h4>
-      </div>
-
-      <?php
-        $otherSql = "SELECT * FROM loty ORDER BY RAND() LIMIT 3";
-        $otherResult = $conn->query($otherSql);
-        while ($row = $otherResult->fetch_assoc()):
-      ?>
-        <div class="col-md-6 col-lg-4">
-          <div class="card glass">
-            <img src="<?= htmlspecialchars($row['imageUrl']) ?>" class="card-img-top lot-image" alt="Samolot">
-            <div class="card-body">
-              <h5 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h5>
-              <p class="card-text">
-                Lotnisko: <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
-                Data: <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
-                Czas lotu: <?= $row['czasLotu'] ?><br>
-                Cena (ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
-                Wolne miejsca: <?= $row['wolneMiejsca1'] ?>
-              </p>
-              <a href="#" class="btn btn-outline-light">Zarezerwuj</a>
-            </div>
-          </div>
-        </div>
-      <?php endwhile; ?>
-    <?php endif; ?>
-  </div>
+    </div>
 </div>
-
+            <?php endwhile; ?>
+        <?php else: ?>
+            <script>
+                alert("Nie znaleźliśmy lotów spełniających Twoje kryteria!");
+            </script>
+            <div class="empty-message">
+                <h4>Zobacz inne oferty</h4>
+            </div>
+            <?php
+            $otherSql = "SELECT * FROM loty ORDER BY RAND() LIMIT 3";
+            $otherResult = $conn->query($otherSql);
+            while ($row = $otherResult->fetch_assoc()):
+            ?>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card glass">
+                        <img src="<?= htmlspecialchars($row['imageUrl']) ?>" class="card-img-top lot-image" alt="Samolot">
+                        <div class="card-body">
+                            <h5 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h5>
+                            <p class="card-text">
+                                Lotnisko: <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
+                                Data: <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
+                                Czas lotu: <?= $row['czasLotu'] ?><br>
+                                Cena (ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
+                                Wolne miejsca: <?= $row['wolneMiejsca1'] ?>
+                            </p>
+                            <a href="rezerwuj.php" class="btn btn-outline-dark" target="_blank">Zarezerwuj</a>
+                        </div>
+                    </div>
+                </div>
+            <?php endwhile; ?>
+        <?php endif; ?>
+    </div>
+</div>
 </body>
 </html>
-
 <?php
 $stmt->close();
 $conn->close();

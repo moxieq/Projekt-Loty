@@ -29,7 +29,7 @@ const FlightForm = () => {
           <input
             type="text"
             className="pole"
-            placeholder="Lotnisko"
+            placeholder="Polska..."
             id="skad"
             name="skad"
           />

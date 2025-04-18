@@ -1,3 +1,13 @@
+body {
+  background-image: url("img/img9.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  height: 120vh;
+  margin: 0;
+  overflow-y: scroll;
+}
 .navbar {
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
@@ -21,58 +31,17 @@
 a {
   font-family: Impact, 'fantasy';
 }
-body {
-  background-image: url("img/img9.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 100vh;
-  margin: 0;
-  overflow-y: hidden;
+#tekst1 {
+  font-size: 50px; 
+  margin-left: 150px;
+  margin-top: 100px;
 }
-h1 {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.card.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
+.card-body {
+  margin-left: 20px;
+  flex-grow: 1; 
+  border-radius: 10px;
   padding: 20px;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease;
 }
-
-.card.glass:hover {
-  transform: scale(1.02);
-}
-
-.lot-image {
-  max-height: 200px;
-  object-fit: cover;
-  border-radius: 15px;
-}
-
-.btn-primary {
-  background-color: #1f8ef1;
-  border: none;
-}
-
-.btn-outline-light {
-  border: 1px solid #fff;
-  background-color: transparent;
-  color: #fff;
-  transition: 0.3s ease;
-}
-
-.btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.empty-message {
-  text-align: center;
-  margin: 4rem 0 2rem;
+.card-text {
+  font-size: 20px;
 }

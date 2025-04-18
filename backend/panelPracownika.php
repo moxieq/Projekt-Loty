@@ -25,9 +25,6 @@ if ($result->num_rows > 0) {
     echo "Błąd: pracownik nie istnieje!";
     exit();
 }
-
-$stmt->close();
-$conn->close();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -37,6 +34,10 @@ $conn->close();
     <title>Mokhinur's Airlines</title>
     <link rel="website icon" type="png" href="../img/logo.png">
     <link rel="stylesheet" href="../styles/panelPracownika.css">
+    <script src="../scripts/panelPracownika.js"></script>
+    <script src="../scripts/wyswietlLoty.js"></script>
+    <script src="../scripts/statusLotu.js"></script>
+    <script src="../scripts/pytania.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN6jIeHz" crossorigin="anonymous"></script>
@@ -68,7 +69,7 @@ $conn->close();
 <div id="right-container">
   <ul class="nav nav-tabs" id="customTab">
     <li class="nav-item" role="presentation">
-      <button class="nav-link active" data-target="wyswietl-loty">WYŚWIETL LOTY</button>
+      <button class="nav-link active" data-target="wyswietl-loty">LISTA LOTÓW</button>
     </li>
     <li class="nav-item" role="presentation">
       <button class="nav-link" data-target="dodaj-lot">DODAJ LOT</button>
@@ -86,10 +87,9 @@ $conn->close();
   <br>
   <div class="tab-content">
 
-    <div class="tab-pane show" id="wyswietl-loty">
-      <h4>LISTA LOTÓW</h4>
-      <p>Tu będą wyświetlane wszystkie dostępne loty...</p>
-    </div>
+  <div class="tab-pane show" id="wyswietl-loty">
+    <div id="loty-container"></div>
+  </div>
 
     <div class="tab-pane" id="dodaj-lot">
       <h4>DODAJ LOT</h4>
@@ -142,22 +142,32 @@ $conn->close();
 
       <div class="input-group mb-3">
         <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-stats"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" /><path d="M18 14v4h4" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M15 3v4" /><path d="M7 3v4" /><path d="M3 11h16" /></svg></span>
-        <input type="text" name="dataWylotu1" placeholder="Data i czas wylotu 1* (rrrr-mm-dd gg:mm)" class="pole2" >
+        <input type="text" name="dataWylotu1" placeholder="Data wylotu 1* (rrrr-mm-dd)" class="pole2" >
       </div>
 
       <div class="input-group mb-3">
-        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-time"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M15 3v4" /><path d="M7 3v4" /><path d="M3 11h16" /><path d="M18 16.496v1.504l1 1" /></svg></span>
-        <input type="text" name="dataPrzylotu1" placeholder="Data i czas przylotu 1* (rrrr-mm-dd gg:mm)" class="pole2" >
-      </div>
-      
-      <div class="input-group mb-3">
         <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-stats"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" /><path d="M18 14v4h4" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M15 3v4" /><path d="M7 3v4" /><path d="M3 11h16" /></svg></span>
-        <input type="text" name="dataWylotu2" placeholder="Data i czas wylotu 2* (rrrr-mm-dd gg:mm)" class="pole2" >
+        <input type="text" name="dataWylotu2" placeholder="Data wylotu 2* (rrrr-mm-dd)" class="pole2" >
       </div>
       
       <div class="input-group mb-3">
-        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-time"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M15 3v4" /><path d="M7 3v4" /><path d="M3 11h16" /><path d="M18 16.496v1.504l1 1" /></svg></span>
-        <input type="text" name="dataPrzylotu2" placeholder="Data i czas przylotu 2* (rrrr-mm-dd gg:mm)" class="pole2" >
+        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-timezone"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20.884 10.554a9 9 0 1 0 -10.337 10.328" /><path d="M3.6 9h16.8" /><path d="M3.6 15h6.9" /><path d="M11.5 3a17 17 0 0 0 -1.502 14.954" /><path d="M12.5 3a17 17 0 0 1 2.52 7.603" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M18 16.5v1.5l.5 .5" /></svg></span>
+        <input type="text" name="czasWylotu1" placeholder="Czas wylotu 1* (gg:mm)" class="pole2" >
+      </div>
+
+      <div class="input-group mb-3">
+        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-timezone"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20.884 10.554a9 9 0 1 0 -10.337 10.328" /><path d="M3.6 9h16.8" /><path d="M3.6 15h6.9" /><path d="M11.5 3a17 17 0 0 0 -1.502 14.954" /><path d="M12.5 3a17 17 0 0 1 2.52 7.603" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M18 16.5v1.5l.5 .5" /></svg></span>
+        <input type="text" name="czasPrzylotu1" placeholder="Czas przylotu 1* (gg:mm)" class="pole2" >
+      </div>
+
+      <div class="input-group mb-3">
+        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-timezone"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20.884 10.554a9 9 0 1 0 -10.337 10.328" /><path d="M3.6 9h16.8" /><path d="M3.6 15h6.9" /><path d="M11.5 3a17 17 0 0 0 -1.502 14.954" /><path d="M12.5 3a17 17 0 0 1 2.52 7.603" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M18 16.5v1.5l.5 .5" /></svg></span>
+        <input type="text" name="czasWylotu2" placeholder="Czas wylotu 2* (gg:mm)" class="pole2" >
+      </div>
+
+      <div class="input-group mb-3">
+        <span class="pole1" id="basic-addon1"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-timezone"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20.884 10.554a9 9 0 1 0 -10.337 10.328" /><path d="M3.6 9h16.8" /><path d="M3.6 15h6.9" /><path d="M11.5 3a17 17 0 0 0 -1.502 14.954" /><path d="M12.5 3a17 17 0 0 1 2.52 7.603" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M18 16.5v1.5l.5 .5" /></svg></span>
+        <input type="text" name="czasPrzylotu2" placeholder="Czas przylotu 2* (gg:mm)" class="pole2" >
       </div>
 
       <div class="input-group mb-3">
@@ -210,60 +220,27 @@ $conn->close();
       </form><br>
     </div>
 
+    <?php
+    if (isset($_GET['alert']) && $_GET['alert'] == 'success') {
+    echo "<script>alert('Lot został dodany pomyślnie!');</script>";}
+    ?>
+
     <div class="tab-pane" id="status-lotow">
       <h4>STATUSY LOTÓW</h4>
-      <p>Tu sprawdzisz status lotów...</p>
+      <div id="status-container"></div>
     </div>
 
     <div class="tab-pane" id="rezerwacje">
       <h4>REZERWACJE KLIENTÓW</h4>
-      <p>Lista Twoich rezerwacji...</p>
     </div>
 
     <div class="tab-pane" id="pytania">
       <h4>PYTANIE OD KLIENTÓW</h4>
-      <p>Lista Twoich pytań...</p>
+      <div id="pytania-container"></div>
     </div>
 
   </div>
 </div>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const tabs = document.querySelectorAll(".nav-link");
-  const tabContents = document.querySelectorAll(".tab-pane");
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", function () {
-      // Usuwamy klasę "active" z wszystkich zakładek
-      tabs.forEach((t) => t.classList.remove("active"));
-      this.classList.add("active");
-
-      // Ukrywamy wszystkie treści zakładek
-      tabContents.forEach((pane) => {
-        pane.classList.remove("show", "active");
-      });
-
-      // Pokazujemy wybraną
-      const targetId = this.getAttribute("data-target");
-      const targetPane = document.getElementById(targetId);
-      if (targetPane) {
-        targetPane.classList.add("show", "active");
-      }
-    });
-  });
-
-  // Dodaj klasę "show active" do pierwszej domyślnej zakładki
-  const defaultTab = document.querySelector(".nav-link.active");
-  if (defaultTab) {
-    const defaultTarget = defaultTab.getAttribute("data-target");
-    const defaultPane = document.getElementById(defaultTarget);
-    if (defaultPane) {
-      defaultPane.classList.add("show", "active");
-    }
-  }
-});
-</script>
 
 <?php if (isset($_SESSION['alert'])): ?>
 <script>
@@ -272,3 +249,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <?php unset($_SESSION['alert']); endif; ?>
 </body>
 </html>
+<?php
+$conn->close();
+?>
