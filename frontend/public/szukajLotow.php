@@ -174,7 +174,7 @@ $result = $stmt->get_result();
                     <strong>Cena</strong> (Pierwsza Klasa): <?= $row['cenaPierwszaKlasa'] ?> zł<br><br>
                     <strong>Wolne miejsca:</strong> <?= $row['wolneMiejsca1'] ?>
                 </p>
-                <a href="rezerwuj.php" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
+                <a href="rezerwuj.php?id_lotu=<?= $row['id_lotu'] ?>" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
             </div>
         </div>
     </div>
@@ -204,7 +204,7 @@ $result = $stmt->get_result();
                                 Cena (ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
                                 Wolne miejsca: <?= $row['wolneMiejsca1'] ?>
                             </p>
-                            <a href="rezerwuj.php" class="btn btn-outline-dark" target="_blank">Zarezerwuj</a>
+                            <a href="rezerwuj.php?id_lotu=<?= $row['id_lotu'] ?>" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
                         </div>
                     </div>
                 </div>

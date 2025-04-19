@@ -1,3 +1,13 @@
+body {
+  background-image: url("img/img9.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  height: 120vh;
+  margin: 0;
+  overflow-y: scroll;
+}
 .navbar {
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
@@ -21,12 +31,50 @@
 a {
   font-family: Impact, "fantasy";
 }
-body {
-  background-image: url("img/img9.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 120vh;
-  margin: 0;
-  overflow-y: hidden;
+.pole1, .pole2, .pole3, .pole4{
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-left: 15px;
+}
+.pole2 {
+  width: 500px;
+}
+.pole3 {
+  width: 725px;
+}
+.pole4 {
+  width: 325px;
+}
+#ok, #tak {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+img {
+  width: 550px;
+  height: 400px;
+  position: absolute;
+  left: 650px;
+  top: 120px;
+  border-radius: 10px;
+  border: 1px solid black;
+  transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
+}
+img:hover {
+  width: 570px;
+  height: 420px;
+}
+#tak {
+  width: 850px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
 }
