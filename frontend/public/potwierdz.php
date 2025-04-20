@@ -12,7 +12,6 @@ if ($conn->connect_error) {
 }
 $conn->set_charset("utf8");
 
-// Sprawdź czy wymagane tabele istnieją
 $required_tables = ['loty', 'uzytkownicy', 'rezerwacje'];
 foreach ($required_tables as $table) {
     $result = $conn->query("SHOW TABLES LIKE '$table'");
@@ -21,7 +20,6 @@ foreach ($required_tables as $table) {
     }
 }
 
-// Walidacja danych wejściowych
 if (!isset($_POST['id_lotu']) || !isset($_POST['liczba_biletow']) || !isset($_POST['klasa']) || !isset($_POST['typ_podrozy'])) {
     die("Brak wymaganych danych w formularzu. Sprawdź czy wszystkie pola są wypełnione.");
 }
@@ -42,11 +40,9 @@ foreach ($required_fields as $field) {
     }
 }
 
-// Rozpocznij transakcję
 $conn->begin_transaction();
 
 try {
-    // Pobierz dane lotu
     $stmtLot = $conn->prepare("SELECT * FROM loty WHERE id_lotu = ?");
     $stmtLot->bind_param("i", $id_lotu);
     $stmtLot->execute();
@@ -58,11 +54,16 @@ try {
         throw new Exception("Nie znaleziono lotu o podanym ID.");
     }
 
-    if ($lot['wolneMiejsca1'] < $liczba_biletow) {
-        throw new Exception("Brak wystarczającej liczby wolnych miejsc. Dostępne: {$lot['wolneMiejsca1']}, żądane: $liczba_biletow");
+    if ($typ_podrozy === "jedna") {
+        if ($lot['wolneMiejsca1'] < $liczba_biletow) {
+            throw new Exception("Brak wystarczającej liczby wolnych miejsc. Dostępne: {$lot['wolneMiejsca1']}, żądane: $liczba_biletow");
+        }
+    } else {
+        if ($lot['wolneMiejsca1'] < $liczba_biletow || $lot['wolneMiejsca2'] < $liczba_biletow) {
+            throw new Exception("Brak wystarczającej liczby wolnych miejsc. Dostępne (wylot): {$lot['wolneMiejsca1']}, dostępne (powrót): {$lot['wolneMiejsca2']}, żądane: $liczba_biletow");
+        }
     }
 
-    // Oblicz cenę
     if ($typ_podrozy === "jedna") {
         $cena = $lot['cenaJednaStrona'];
     } else {
@@ -80,7 +81,6 @@ try {
             throw new Exception("Nieprawidłowy format email: " . htmlspecialchars($_POST['email'][$i]));
         }
 
-        // Obsługa użytkownika
         $stmtUser = $conn->prepare("SELECT id_uzytkownika FROM uzytkownicy WHERE email = ?");
         $stmtUser->bind_param("s", $email);
         $stmtUser->execute();
@@ -108,7 +108,6 @@ try {
         }
         $stmtUser->close();
 
-        // Wstawienie rezerwacji (tylko jedno zapytanie)
         $stmtInsertRezerwacja = $conn->prepare("
             INSERT INTO rezerwacje 
             (id_lotu, id_uzytkownika, imie, nazwisko, dataUrodzenia, pochodzenie, adres, pesel, numerPaszportu, telefon, email, klasa, strona, cena) 
@@ -138,22 +137,50 @@ try {
         $stmtInsertRezerwacja->close();
     }
 
-    // Aktualizacja wolnych miejsc
-    $stmtUpdate = $conn->prepare("UPDATE loty SET wolneMiejsca1 = wolneMiejsca1 - ? WHERE id_lotu = ?");
-    $stmtUpdate->bind_param("ii", $liczba_biletow, $id_lotu);
+    if ($typ_podrozy === "jedna") {
+        $stmtUpdate = $conn->prepare("UPDATE loty SET wolneMiejsca1 = wolneMiejsca1 - ? WHERE id_lotu = ?");
+        $stmtUpdate->bind_param("ii", $liczba_biletow, $id_lotu);
+    } else {
+        $stmtUpdate = $conn->prepare("UPDATE loty SET wolneMiejsca1 = wolneMiejsca1 - ?, wolneMiejsca2 = wolneMiejsca2 - ? WHERE id_lotu = ?");
+        $stmtUpdate->bind_param("iii", $liczba_biletow, $liczba_biletow, $id_lotu);
+    }
+    
     if (!$stmtUpdate->execute()) {
         throw new Exception("Błąd podczas aktualizacji miejsc: " . $stmtUpdate->error);
     }
     $stmtUpdate->close();
 
     $conn->commit();
-    header("Location: potwierdzenie.php?success=1");
+    
+    echo '<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Potwierdzenie rezerwacji</title>
+        <script>
+            alert("Dziękujemy za rezerwację lotu! Twoja rezerwacja została pomyślnie zarejestrowana.");
+            window.location.href = "bilet.php?id_lotu='.$id_lotu.'";
+        </script>
+    </head>
+    <body>
+    </body>
+    </html>';
     exit();
 
 } catch (Exception $e) {
     $conn->rollback();
     error_log("Błąd rezerwacji: " . $e->getMessage());
-    header("Location: rezerwuj.php?id_lotu=$id_lotu&error=" . urlencode($e->getMessage()));
+    echo '<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Błąd rezerwacji</title>
+        <script>
+            alert("'.addslashes($e->getMessage()).'");
+            window.location.href = "rezerwuj.php?id_lotu='.$id_lotu.'";
+        </script>
+    </head>
+    <body>
+    </body>
+    </html>';
     exit();
 }
 

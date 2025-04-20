@@ -32,7 +32,7 @@ if ($result->num_rows > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mokhinur's Airlines</title>
-    <link rel="website icon" type="png" href="../img/logo.png">
+    <link rel="website icon" type="png" href="../img/samolot.png">
     <link rel="stylesheet" href="../styles/panelPracownika.css">
     <script src="../scripts/panelPracownika.js"></script>
     <script src="../scripts/wyswietlLoty.js"></script>

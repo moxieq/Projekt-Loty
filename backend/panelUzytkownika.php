@@ -32,7 +32,7 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mokhinur's Airlines</title>
-    <link rel="website icon" type="png" href="../img/logo.png">
+    <link rel="website icon" type="png" href="../img/samolot.png">
     <link rel="stylesheet" href="../styles/panelUzytkownika.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -44,7 +44,7 @@ $conn->close();
         <img src="../img/img7.jpg" class="profile-img mt-4" id="profilePreview">
 
         <p class="mt-4" class="tekst1"><a href="" class="tekst1"><strong>Email: </strong><?php echo htmlspecialchars($email); ?></a></p>
-        <p class="mb-3" class="tekst2"><a href="" class="tekst2"><strong>MOJE BILETY</strong></a></p>
+        <p class="mb-3" class="tekst2"><a href="mojeBilety.php" class="tekst2"><strong>MOJE BILETY</strong></a></p>
 
         <a href="zmiana.php" class="btn btn-outline-light mb-3">Zmień dane</a>
         <a href="logout.php" class="btn btn-outline-dark btn mb-4">Wyloguj</a>

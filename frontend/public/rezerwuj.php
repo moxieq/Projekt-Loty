@@ -31,10 +31,7 @@ if ($id_lotu) {
         $error = "Nie znaleziono lotu o podanym ID.";
     }
 }
-
-// Przetwarzanie pierwszego formularza
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
-    // Zapisz wybrane wartości w sesji
     $_SESSION['klasa'] = $_POST['klasa'];
     $_SESSION['typ_podrozy'] = $_POST['typ_podrozy'];
     
@@ -50,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mokhinur's Airlines</title>
-    <link rel="website icon" type="png" href="../img/logo.png">
+    <link rel="website icon" type="png" href="../img/samolot.png">
     <link rel="stylesheet" href="rezerwuj.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -195,7 +192,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
         
         <?php else: ?>
             <div class="card p-4 shadow" id="ok">
-                <h3><?= $lot['numerLotu'] ?> - <?= $lot['kraj1'] ?> (<?= $lot['miasto1'] ?>) ➔ <?= $lot['kraj2'] ?> (<?= $lot['miasto2'] ?>)</h3>
+            <h3><?= $lot['numerLotu'] ?> - <?= $lot['kraj1'] ?> (<?= $lot['miasto1'] ?>) ➔ <?= $lot['kraj2'] ?> (<?= $lot['miasto2'] ?>)</h3>
             <p style="font-family: Impact, 'fantasy'; letter-spacing: 1px; font-size: 20px;">WYJAZD</p>
             <p><strong>Data:</strong> <?= $lot['dataWylotu1'] ?>, <strong>Godzina:</strong> <?= $lot['czasWylotu1'] ?> - <?= $lot['czasPrzylotu1'] ?></p>
             <p style="font-family: Impact, 'fantasy'; letter-spacing: 1px; font-size: 20px;">POWRÓT</p>

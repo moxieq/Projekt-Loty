@@ -24,7 +24,7 @@ $sql = "SELECT * FROM loty WHERE
     lotniskoPrzylotu1 LIKE ? OR 
     miasto2 LIKE ? OR 
     kraj2 LIKE ?
-  )";
+  ) AND (wolneMiejsca1 > 0 OR wolneMiejsca2 > 0)";
 
 $params = [];
 $types = "ssssss";
@@ -55,7 +55,7 @@ $result = $stmt->get_result();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mokhinur's Airlines</title>
-    <link rel="website icon" type="png" href="../img/logo.png">
+    <link rel="website icon" type="png" href="../img/samolot.png">
     <link rel="stylesheet" href="szukajLotow.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -172,7 +172,6 @@ $result = $stmt->get_result();
                     <strong>Cena</strong> (Klasa Ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
                     <strong>Cena</strong> (Klasa Biznesowa): <?= $row['cenaKlasaBiznesowa'] ?> zł<br>
                     <strong>Cena</strong> (Pierwsza Klasa): <?= $row['cenaPierwszaKlasa'] ?> zł<br><br>
-                    <strong>Wolne miejsca:</strong> <?= $row['wolneMiejsca1'] ?>
                 </p>
                 <a href="rezerwuj.php?id_lotu=<?= $row['id_lotu'] ?>" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
             </div>
@@ -196,15 +195,18 @@ $result = $stmt->get_result();
                     <div class="card glass">
                         <img src="<?= htmlspecialchars($row['imageUrl']) ?>" class="card-img-top lot-image" alt="Samolot">
                         <div class="card-body">
-                            <h5 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h5>
-                            <p class="card-text">
-                                Lotnisko: <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
-                                Data: <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
-                                Czas lotu: <?= $row['czasLotu'] ?><br>
-                                Cena (ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
-                                Wolne miejsca: <?= $row['wolneMiejsca1'] ?>
-                            </p>
-                            <a href="rezerwuj.php?id_lotu=<?= $row['id_lotu'] ?>" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
+                        <h3 class="card-title"><?= $row['kraj1'] ?> (<?= $row['miasto1'] ?>) → <?= $row['kraj2'] ?> (<?= $row['miasto2'] ?>)</h3>
+                <p class="card-text">
+                    <strong>Lotnisko:</strong> <?= $row['lotniskoWylotu1'] ?> → <?= $row['lotniskoPrzylotu1'] ?><br>
+                    <strong>Data:</strong> <?= $row['dataWylotu1'] ?> | Godzina: <?= $row['czasWylotu1'] ?><br>
+                    <strong>Czas lotu:</strong> <?= $row['czasLotu'] ?><br><br>
+                    <strong>Cena</strong> (Jedna Strona): <?= $row['cenaJednaStrona'] ?> zł |
+                    <strong>Cena</strong> (Dwie Strony): <?= $row['cenaDwieStrony'] ?> zł<br><br>
+                    <strong>Cena</strong> (Klasa Ekonomiczna): <?= $row['cenaKlasaEkonomiczna'] ?> zł<br>
+                    <strong>Cena</strong> (Klasa Biznesowa): <?= $row['cenaKlasaBiznesowa'] ?> zł<br>
+                    <strong>Cena</strong> (Pierwsza Klasa): <?= $row['cenaPierwszaKlasa'] ?> zł<br><br>
+                </p>
+                <a href="rezerwuj.php?id_lotu=<?= $row['id_lotu'] ?>" target="_blank" class="btn btn-outline-dark">Zarezerwuj</a>
                         </div>
                     </div>
                 </div>
