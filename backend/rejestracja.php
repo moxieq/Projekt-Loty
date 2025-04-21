@@ -59,23 +59,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script>
 
     document.addEventListener("DOMContentLoaded", function () {
-    // Obsługuje wysłanie formularza
     document.getElementById("registerForm").onsubmit = async function(event) {
-        event.preventDefault(); // Zatrzymuje domyślne wysłanie formularza
+        event.preventDefault();
 
-        let formData = new FormData(this); // Tworzy dane formularza
+        let formData = new FormData(this);
 
-        let response = await fetch("", { // Wysyła dane do tego samego pliku PHP
+        let response = await fetch("", {
             method: "POST",
             body: formData
         });
 
-        let text = await response.text(); // Pobiera odpowiedź z PHP
+        let text = await response.text();
 
         if (text.trim()) {
-            alert(text); // Pokazuje alert z komunikatem (np. błąd lub sukces)
+            alert(text);
             if (text === "Zarejestrowany!") {
-                window.location.href = "login.php"; // Jeśli sukces, przekierowuje do logowania
+                window.location.href = "login.php";
             }
         }
     };

@@ -25,7 +25,8 @@ body {
     font-size: 21px;
     letter-spacing: 1px;
     display: flex;
-    align-items: center;}
+    align-items: center;
+}
 #container1 {
     float: right;
     padding-left: 710px;

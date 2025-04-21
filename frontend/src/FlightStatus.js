@@ -1,16 +1,16 @@
-// src/FlightStatus.js
 import React from 'react';
 
 const FlightStatus = () => {
   return (
     <div id="container4">
       <div id="statusLotu" style={{ marginLeft: '150px' }}>
-        <button className="box3">
-          Status Lotu 
+        <form action="http://localhost/programowanie/projektLoty/frontend/public/statusLotu.php" method="POST">
+        <button type="submit" className="box3">
+          STATUS LOTU
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -26,8 +26,9 @@ const FlightStatus = () => {
             <path d="M12 16l4 -4" />
           </svg>
         </button>
+        </form>
         <div id="flightStatus"></div> 
-        {/* Tutaj będzie wyświetlany status lotu */}
+        {}
       </div>
     </div>
   );

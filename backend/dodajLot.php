@@ -59,7 +59,7 @@ if ($conn->query($sql) === TRUE) {
     header("Location: panelPracownika.php?alert=success");
     exit();
 } else {
-    echo "Błąd podczas dodawania lotu: " . $conn->error;
+    echo "<script>alert('Błąd podczas dodawania lotu: ');</script>" . $conn->error;
 }
 $conn->close();
 ?>

@@ -37,13 +37,19 @@ h2 {
 #reszta {
     float: right;
 }
-.pole {
+.pole, .pole2{
     border: none;
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding: 10px 20px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.pole2 {
+    width: 350px;
+}
+.pole {
+    margin-left: -70px;
 }
 #oferta {
     background-color: black;

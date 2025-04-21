@@ -29,10 +29,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $_SESSION['id_uzytkownika'] = $id_uzytkownika;
                     $_SESSION['email'] = $email;
                     $_SESSION['rola'] = 'uzytkownik';
+                    setcookie("user_email", $email, time() + (86400 * 30), "/");
                     echo "<script>alert('Zalogowano!'); window.location.href='panelUzytkownika.php';</script>";
                     exit();
                 } else {
-                    $error = "Nieprawidłowe hasło";
+                    $error = "<script>alert('Nieprawidłowe hasło');</script>";
                 }
             } else {
                 $stmt = $conn->prepare("SELECT id_pracownika, haslo FROM pracownicy WHERE email = ?");
@@ -50,10 +51,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         echo "<script>alert('Zalogowano jako pracownik!'); window.location.href='panelPracownika.php';</script>";
                         exit();
                     } else {
-                        $error = "Nieprawidłowe hasło";
+                        $error = "<script>alert('Nieprawidłowe hasło');</script>";
                     }
                 } else {
-                    $error = "Nie znaleziono użytkownika ani pracownika z tym e-mailem";
+                    $error = "<script>alert('Nie znaleziono użytkownika ani pracownika z tym e-mailem');</script>";
                 }
             }
             $stmt->close();
@@ -89,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                         <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
                         <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28" /></svg></span>
-                    <input type="email" name="email" placeholder="E-mail*" class="pole">
+                    <input type="email" name="email" placeholder="E-mail*" class="pole2">
                   </div>
 
                   <div class="input-group mb-3">
@@ -98,11 +99,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
                         <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
                         <path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg></span>
-                        <input type="password" name="haslo" placeholder="Hasło*" class="pole"><br><br>
+                        <input type="password" name="haslo" placeholder="Hasło*" class="pole2"><br><br>
                 </div>
                 <button type="submit" class="btn btn-dark">Zaloguj się</button><br>        
             <a href="rejestracja.php"id="wroc">Nie mam konta</a><br>
             </form>   
     </div> 
+    <?php
+    if (!empty($error)) {
+    echo $error;}
+    ?>
 </body> 
 </html>

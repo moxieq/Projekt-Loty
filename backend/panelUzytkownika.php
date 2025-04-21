@@ -2,6 +2,10 @@
 session_start();
 require "connect.php";
 
+if (isset($_COOKIE['user_email'])) {
+    echo "<script>alert('Witaj ponownie, " . htmlspecialchars($_COOKIE['user_email']) . "!');</script>";
+}
+
 if (!isset($_SESSION['id_uzytkownika'])) {
     header("Location: login.php");
     exit();
@@ -18,7 +22,7 @@ if ($result->num_rows > 0) {
     $row = $result->fetch_assoc();
     $email = $row['email'];
 } else {
-    echo "Błąd: użytkownik nie istnieje!";
+    echo "<script>alert('Użytkownik nie istnieje!');</script>";
     exit();
 }
 
@@ -41,12 +45,12 @@ $conn->close();
 <body><br>
 <div class="panel d-flex flex-column align-items-center justify-content-center mx-auto mt-5">
         <h2>WITAJ</h2>
-        <img src="../img/img7.jpg" class="profile-img mt-4" id="profilePreview">
+        <img src="../img/samolot.png" class="profile-img mt-4" id="profilePreview">
 
         <p class="mt-4" class="tekst1"><a href="" class="tekst1"><strong>Email: </strong><?php echo htmlspecialchars($email); ?></a></p>
         <p class="mb-3" class="tekst2"><a href="mojeBilety.php" class="tekst2"><strong>MOJE BILETY</strong></a></p>
 
-        <a href="zmiana.php" class="btn btn-outline-light mb-3">Zmień dane</a>
+        <a href="zmienDaneUzytkownika.php" class="btn btn-outline-light mb-3">Zmień dane</a>
         <a href="logout.php" class="btn btn-outline-dark btn mb-4">Wyloguj</a>
 
     </div>

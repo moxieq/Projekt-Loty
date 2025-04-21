@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Funkcja do ładowania danych za pomocą AJAX
     function loadLoty() {
         var xhr = new XMLHttpRequest();
         xhr.open("GET", "pytania.php", true);
@@ -12,13 +11,10 @@ document.addEventListener("DOMContentLoaded", function () {
         };
         xhr.send();
     }
-
-    // Ustawienie nasłuchiwania na kliknięcie zakładki "WYŚWIETL LOTY"
     document.querySelector('[data-target="pytania"]').addEventListener("click", function () {
-        loadLoty();  // Załaduj loty, kiedy zakładka jest aktywowana
+        loadLoty();
     });
 
-    // Załaduj loty domyślnie, jeśli zakładka jest aktywna przy załadowaniu strony
     if (document.querySelector(".nav-link.active") && document.querySelector(".nav-link.active").getAttribute("data-target") === "pytania") {
         loadLoty();
     }

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 20, 2025 at 02:10 PM
+-- Generation Time: Apr 21, 2025 at 02:11 PM
 -- Wersja serwera: 10.4.32-MariaDB
 -- Wersja PHP: 8.2.12
 
@@ -31,15 +31,16 @@ CREATE TABLE `kontakt` (
   `id_wiadomosci` int(11) NOT NULL,
   `email` varchar(255) NOT NULL,
   `temat` varchar(255) NOT NULL,
-  `wiadomosc` varchar(255) NOT NULL
+  `wiadomosc` varchar(255) NOT NULL,
+  `dataWyslania` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_polish_ci;
 
 --
 -- Dumping data for table `kontakt`
 --
 
-INSERT INTO `kontakt` (`id_wiadomosci`, `email`, `temat`, `wiadomosc`) VALUES
-(1, 'hades@gmail.com', 'TEST', 'mjnhbgytfghjsdnchb uhxjkmndhyusgd sjkzdnhbyugctfsbcyuh h deucahsjzkndhbyug7tsc cdsjhbuyvt7sbyu iucdybsdvtybuh');
+INSERT INTO `kontakt` (`id_wiadomosci`, `email`, `temat`, `wiadomosc`, `dataWyslania`) VALUES
+(1, 'hades@gmail.com', 'TEST', 'mjnhbgytfghjsdnchb uhxjkmndhyusgd sjkzdnhbyugctfsbcyuh h deucahsjzkndhbyug7tsc cdsjhbuyvt7sbyu iucdybsdvtybuh', '2025-04-21 14:10:16');
 
 -- --------------------------------------------------------
 
@@ -181,7 +182,7 @@ CREATE TABLE `uzytkownicy` (
 
 INSERT INTO `uzytkownicy` (`id_uzytkownika`, `email`, `haslo`) VALUES
 (1, 'admin@admin.com', 'admin'),
-(2, 'tspmo@gmail.com', '$2y$10$94QB4DFyS6POqqozQ.4xQu7PSg4SzVRp2Nft.1YjDZmMgQuZzYbVW'),
+(2, 'tspmo@gmail.com', '$2y$10$VbsWj9SQbId2IIeLeFcIG.cnWsp7buJ3zFOAdKp8kvueaRoLU.izi'),
 (3, 'herakles@gmail.com', '$2y$10$AjD3ytTR.jhvKksHnZflnOekPfo.Y2yk/hQnLOqdoPu0RwIPYH5kO'),
 (4, 'test@gmail.com', '$2y$10$NGmCfbBWHjPRBWkLRAeB6etoHMvZQ3dTdcgn/Lc5Vk2OFV/QXB.Ce');
 

@@ -12,14 +12,13 @@ if (isset($_POST['add_worker'])) {
     $stmt->bind_param("sssss", $imie, $nazwisko, $email, $haslo, $dataZatrudnienia);
     
     if ($stmt->execute()) {
-        $success_message = "Pracownik został dodany!";
+        $success_message = "<script>alert('Pracownik został dodany!');</script>";
     } else {
-        $error_message = "Wystąpił błąd podczas dodawania pracownika.";
+        $error_message = "<script>alert('Wystąpił błąd podczas dodawania pracownika.');</script>";
     }
     $stmt->close();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>

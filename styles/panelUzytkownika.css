@@ -1,5 +1,5 @@
 body {
-    background-image: url("../img/img7.jpg");
+    background-image: url("../img/img4.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -17,11 +17,12 @@ body {
     padding-bottom: 20px;
 }
 .profile-img {
-    width: 200px;
-    height: 200px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid white;
+    transform: rotate(60deg);
 }
 .input-file {
     display: none;

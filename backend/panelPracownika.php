@@ -22,7 +22,7 @@ if ($result->num_rows > 0) {
     $haslo = $row['haslo'];
     $dataZatrudnienia = $row['dataZatrudnienia'];
 } else {
-    echo "Błąd: pracownik nie istnieje!";
+    echo "<script>alert('Pracownik nie istnieje!');</script>";
     exit();
 }
 ?>
@@ -56,10 +56,11 @@ if ($result->num_rows > 0) {
             <p><span class="ok">EMAIL:</span> <?php echo htmlspecialchars($email); ?></p>
             <p><span class="ok">DATA ZATRUDNIENIA:</span> <?php echo htmlspecialchars($dataZatrudnienia); ?></p>
         </div>
-        <button type="submit" class="btn btn-outline-dark" style="margin-top: 10px;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+        <a href="zmienDanePracownika.php" class="btn btn-outline-dark" style="margin-top: 10px;"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
                       <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                       <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-                    <path d="M13.5 6.5l4 4" /></svg></svg>Zmień</button><br>
+                    <path d="M13.5 6.5l4 4" /></svg></svg>Zmień dane</a><br>
+
         <a href="logout.php" class="btn btn-outline-dark" style="margin-top: 15px;">Wyloguj się <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-home-move">
             <path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2" />
             <path d="M19 12h2l-9 -9l-9 9h2v7a2 2 0 0 0 2 2h5.5" /><path d="M16 19h6" />

@@ -13,9 +13,9 @@ if (isset($_POST['add_worker'])) {
     $stmt = $conn->prepare("INSERT INTO pracownicy (imie, email) VALUES (?, ?)");
     $stmt->bind_param("ss", $imie, $email);
     if ($stmt->execute()) {
-        $success_message = "Pracownik został dodany!";
+        $success_message = "<script>alert('Pracownik został dodany!');</script>";
     } else {
-        $error_message = "Wystąpił błąd podczas dodawania pracownika.";
+        $error_message = "<script>alert('Wystąpił błąd podczas dodawania pracownika.');</script>";
     }
     $stmt->close();
 }
@@ -24,9 +24,9 @@ if (isset($_GET['delete_user_id'])) {
     $stmt = $conn->prepare("DELETE FROM uzytkownicy WHERE id_uzytkownika = ?");
     $stmt->bind_param("i", $user_id);
     if ($stmt->execute()) {
-        $success_message = "Użytkownik został usunięty!";
+        $success_message = "<script>alert('Użytkownik został usunięty!');</script>";
     } else {
-        $error_message = "Wystąpił błąd podczas usuwania użytkownika.";
+        $error_message = "<script>alert('Wystąpił błąd podczas usuwania użytkownika.');</script>";
     }
     $stmt->close();
 }

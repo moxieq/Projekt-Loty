@@ -3,12 +3,12 @@ import React, { useState, useEffect } from 'react';
 const FlightForm = () => {
   const [currentDate, setCurrentDate] = useState('');
 
-  // Ustawienie bieżącej daty w formacie YYYY-MM-DD
+  // ustawienie daty w rrrr-mm-dd
   useEffect(() => {
     const today = new Date();
     const formattedDate = today.toISOString().split('T')[0];
     setCurrentDate(formattedDate);
-    console.log(formattedDate);  // Zobacz, co jest wyświetlane w konsoli
+    console.log(formattedDate); 
   }, []);
 
   return (
@@ -42,7 +42,7 @@ const FlightForm = () => {
             className="pole"
             placeholder="1 Maj 2025"
             name="odkiedy"
-            min={currentDate} // Ustawienie daty minimalnej
+            min={currentDate}
           />
         </div>
 
@@ -53,7 +53,7 @@ const FlightForm = () => {
             className="pole"
             placeholder="5 Maj 2025"
             name="dokiedy"
-            min={currentDate} // Ustawienie daty minimalnej
+            min={currentDate}
           />
         </div>
 

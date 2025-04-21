@@ -9,7 +9,6 @@ if (!isset($_SESSION['id_uzytkownika'])) {
 
 $id_uzytkownika = $_SESSION['id_uzytkownika'];
 
-// Pobierz wszystkie rezerwacje użytkownika wraz z danymi lotów
 $query = "SELECT r.*, l.* 
           FROM rezerwacje r 
           JOIN loty l ON r.id_lotu = l.id_lotu 
@@ -203,12 +202,11 @@ $conn->close();
                     
                     <div class="ticket-actions">
                         <button class="btn btn-dark" onclick="window.print()">Drukuj bilet</button>
-                        <a href="anuluj.php?id_lotu=<?= $rezerwacja['id_lotu'] ?>" class="btn btn-outline-dark">Anuluj rezerwacje</a>
+                        <a href="anuluj.php?id_rezerwacji=<?= $rezerwacja['id_rezerwacji'] ?>" class="btn btn-outline-dark">Anuluj rezerwacje</a>
                     </div>
                 </div>
             </div>
         <?php endforeach; ?>
     <?php endif; ?>
-
 </body>
 </html>
