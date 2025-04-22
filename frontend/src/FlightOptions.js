@@ -13,8 +13,8 @@ const FlightOptions = () => {
         className="box"
         onClick={() => handleOptionChange('twojKierunek')}
         style={{
-          backgroundColor: selectedOption === 'twojKierunek' ? 'black' : 'rgba(255, 255, 255, 0.2)', // Czarny po kliknięciu
-          color: selectedOption === 'twojKierunek' ? 'white' : 'black', // Biały tekst po kliknięciu
+          backgroundColor: selectedOption === 'twojKierunek' ? 'black' : 'rgba(255, 255, 255, 0.2)',
+          color: selectedOption === 'twojKierunek' ? 'white' : 'black',
         }}
       >
         DWIE STRONY
@@ -23,8 +23,8 @@ const FlightOptions = () => {
         className="box"
         onClick={() => handleOptionChange('jednaStrona')}
         style={{
-          backgroundColor: selectedOption === 'jednaStrona' ? 'black' : 'rgba(255, 255, 255, 0.2)', // Czarny po kliknięciu
-          color: selectedOption === 'jednaStrona' ? 'white' : 'black', // Biały tekst po kliknięciu
+          backgroundColor: selectedOption === 'jednaStrona' ? 'black' : 'rgba(255, 255, 255, 0.2)',
+          color: selectedOption === 'jednaStrona' ? 'white' : 'black',
           marginLeft: '10px',
         }}
       >
@@ -33,5 +33,4 @@ const FlightOptions = () => {
     </div>
   );
 }
-
 export default FlightOptions;

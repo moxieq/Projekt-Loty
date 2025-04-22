@@ -44,50 +44,51 @@ nav a, h2{
     font-family: Impact, 'fantasy';
 }
 .flight-table {
-    background: white;
     border-radius: 10px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     overflow: hidden;
     margin: 30px auto;
     max-width: 1200px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    height: fit-content;
 }
-
-.flight-table thead {
-    background: var(--primary-color);
-    color: white;
+.table-responsive {
+    overflow: visible;
 }
-
+.flight-table thead,
+.flight-table tbody,
+.flight-table th,
+.flight-table td {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
 .flight-table th {
     padding: 15px;
     font-weight: 600;
     text-align: center;
     vertical-align: middle;
 }
-
 .flight-table td {
     padding: 12px 15px;
     vertical-align: middle;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 .flight-table tr:last-child td {
     border-bottom: none;
 }
-
-.flight-table tr:hover {
-    background-color: rgba(52, 152, 219, 0.05);
+.flight-table tr:hover td {
+    background: rgba(255, 255, 255, 0.3);
 }
-
 .flight-route {
     font-weight: 600;
-    color: var(--dark-color);
 }
-
 .flight-number {
     font-weight: bold;
     color: var(--primary-color);
 }
-
 .status-badge {
     padding: 6px 12px;
     border-radius: 20px;
@@ -96,38 +97,35 @@ nav a, h2{
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
 .status-planned {
     background-color: rgba(52, 152, 219, 0.1);
     color: var(--primary-color);
+    border: 3px rgba(52, 152, 219, 0.1) solid;
 }
-
 .status-delayed {
     background-color: rgba(243, 156, 18, 0.1);
     color: var(--warning-color);
+    border: 3px rgba(243, 156, 18, 0.1) solid;
 }
-
 .status-cancelled {
     background-color: rgba(231, 76, 60, 0.1);
     color: var(--danger-color);
+    border: 3px rgba(231, 76, 60, 0.1) solid;
 }
-
 .status-in-air {
     background-color: rgba(26, 188, 156, 0.1);
     color: var(--info-color);
+    border: 3px rgba(26, 188, 156, 0.1) solid;
 }
-
 .status-landed {
     background-color: rgba(46, 204, 113, 0.1);
     color: var(--success-color);
+    border: 3px rgba(46, 204, 113, 0.1) solid;
 }
-
 .time-cell {
     font-family: 'Courier New', monospace;
     font-weight: bold;
-    color: var(--dark-color);
 }
-
 .search-container {
     max-width: 800px;
     margin: 30px auto;

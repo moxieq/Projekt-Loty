@@ -38,6 +38,7 @@ if ($result->num_rows > 0) {
     <script src="../scripts/wyswietlLoty.js"></script>
     <script src="../scripts/statusLotu.js"></script>
     <script src="../scripts/pytania.js"></script>
+    <script src="../scripts/rezerwacja.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN6jIeHz" crossorigin="anonymous"></script>
@@ -233,6 +234,7 @@ if ($result->num_rows > 0) {
 
     <div class="tab-pane" id="rezerwacje">
       <h4>REZERWACJE KLIENTÓW</h4>
+      <div id="rezerwacja-container"></div>
     </div>
 
     <div class="tab-pane" id="pytania">

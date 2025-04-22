@@ -1,5 +1,5 @@
 <?php
-session_start();  // Rozpocznij sesję
+session_start();
 
 $server = "localhost";
 $user = "root";
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light navbar-transparent">
-        <a class="navbar-brand" href="#">MOKHINUR'S AIRLANES 
+        <a class="navbar-brand" href="http://localhost:3000/">MOKHINUR'S AIRLANES 
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plane">
             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
             <path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/>
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
         <div id="container1" class="collapse navbar-collapse">
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link" href="http://localhost:4200/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
+              <a class="nav-link" href=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                 <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
                 <path d="M21 21l-6 -6"/>
@@ -257,21 +257,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
 
     function aktualizujOpcjeKlasy() {
         const typ = typPodrozySelect.value;
-        
-        // Zapamiętaj aktualnie wybraną wartość
         const currentValue = klasaSelect.value;
         
-        // Wyczyść listę opcji
         klasaSelect.innerHTML = '';
         
         if (typ === "jedna") {
-            // Tylko opcja ekonomiczna dla podróży w jedną stronę
             const option = document.createElement("option");
             option.value = "ekonomiczna";
             option.textContent = "Ekonomiczna";
             klasaSelect.appendChild(option);
         } else {
-            // Wszystkie opcje dla podróży w obie strony
             const option1 = document.createElement("option");
             option1.value = "ekonomiczna";
             option1.textContent = "Ekonomiczna";
@@ -287,13 +282,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
             option3.textContent = "Pierwsza Klasa";
             klasaSelect.appendChild(option3);
         }
-        
-        // Przywróć poprzednią wartość, jeśli jest dostępna
         if (klasaSelect.querySelector(`option[value="${currentValue}"]`)) {
             klasaSelect.value = currentValue;
         }
     }
-
     function aktualizujCene() {
         const klasa = klasaSelect.value;
         const typ = typPodrozySelect.value;
@@ -312,21 +304,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['liczba_biletow'])) {
                 finalnaCena = cenaDwieStronyPierwsza;
             }
         }
-
         const totalCena = finalnaCena * liczbaBiletow;
         cenaBiletuSpan.innerText = `${totalCena.toFixed(2)} PLN`;
     }
-
-    // Aktywowanie zmiany opcji i ceny
     typPodrozySelect.addEventListener("change", () => {
         aktualizujOpcjeKlasy();
         aktualizujCene();
     });
-    
     klasaSelect.addEventListener("change", aktualizujCene);
     liczbaBiletowInput.addEventListener("input", aktualizujCene);
 
-    // Inicjalizacja formularza przy załadowaniu strony
     document.addEventListener('DOMContentLoaded', () => {
         aktualizujOpcjeKlasy();
         aktualizujCene();

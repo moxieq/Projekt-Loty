@@ -59,7 +59,7 @@ $conn->close();
       <div id="container1" class="collapse navbar-collapse">
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link" href="http://localhost:4200/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
+            <a class="nav-link" href=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
               <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
               <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
               <path d="M21 21l-6 -6"/>
@@ -142,7 +142,7 @@ $conn->close();
                       <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                       <path d="M8 9h8" /><path d="M8 13h6" />
                     <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z" /></svg></span>
-                    <textarea class="pole" name="wiadomosc" id="wiadomosc" rows="4" placeholder="Wpisz swoją wiadomość" required></textarea>
+                    <textarea class="pole" name="wiadomosc" id="wiadomosc" rows="4" placeholder="Wpisz swoją wiadomość*" required></textarea>
           </div>
           
           <button type="submit" class="btn btn-dark w-100">Wyślij</button>

@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 const FlightForm = () => {
   const [currentDate, setCurrentDate] = useState('');
 
-  // ustawienie daty w rrrr-mm-dd
   useEffect(() => {
     const today = new Date();
     const formattedDate = today.toISOString().split('T')[0];
@@ -80,5 +79,4 @@ const FlightForm = () => {
     </form>
   );
 };
-
 export default FlightForm;

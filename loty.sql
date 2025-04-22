@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 21, 2025 at 02:11 PM
+-- Generation Time: Apr 22, 2025 at 03:32 PM
 -- Wersja serwera: 10.4.32-MariaDB
 -- Wersja PHP: 8.2.12
 
@@ -40,7 +40,8 @@ CREATE TABLE `kontakt` (
 --
 
 INSERT INTO `kontakt` (`id_wiadomosci`, `email`, `temat`, `wiadomosc`, `dataWyslania`) VALUES
-(1, 'hades@gmail.com', 'TEST', 'mjnhbgytfghjsdnchb uhxjkmndhyusgd sjkzdnhbyugctfsbcyuh h deucahsjzkndhbyug7tsc cdsjhbuyvt7sbyu iucdybsdvtybuh', '2025-04-21 14:10:16');
+(1, 'hades@gmail.com', 'TEST', 'mjnhbgytfghjsdnchb uhxjkmndhyusgd sjkzdnhbyugctfsbcyuh h deucahsjzkndhbyug7tsc cdsjhbuyvt7sbyu iucdybsdvtybuh', '2025-04-21 14:10:16'),
+(2, 'mokhinur2040@gmail.com', 'ijoyutgfdrc', '21-04-2025 howe tvhnjkml', '2025-04-21 14:19:21');
 
 -- --------------------------------------------------------
 
@@ -84,7 +85,7 @@ CREATE TABLE `loty` (
 --
 
 INSERT INTO `loty` (`id_lotu`, `numerLotu`, `numerSamolotu`, `kraj1`, `miasto1`, `kraj2`, `miasto2`, `odleglosc`, `lotniskoWylotu1`, `lotniskoPrzylotu1`, `lotniskoWylotu2`, `lotniskoPrzylotu2`, `dataWylotu1`, `dataWylotu2`, `czasWylotu1`, `czasPrzylotu1`, `czasWylotu2`, `czasPrzylotu2`, `czasLotu`, `id_statusuLotu`, `wolneMiejsca1`, `wolneMiejsca2`, `cenaKlasaEkonomiczna`, `cenaKlasaBiznesowa`, `cenaPierwszaKlasa`, `cenaJednaStrona`, `cenaDwieStrony`, `imageUrl`) VALUES
-(1, 'MM1001', 'M001', 'Polska', 'Warszawa', 'Korea Południowa', 'Seul', 7740, 'Lotnisko Chopina', 'Incheon International Airport', 'Incheon International Airport', 'Lotnisko Chopina', '2025-06-09', '2025-06-23', '15:20:00', '08:50:00', '15:20:00', '18:50:00', '10:30:00', 1, 299, 302, 3124.00, 10898.00, 22263.00, 999.99, 999.99, 'https://www.cestee.pl/images/41/11/14111-1200.jpg'),
+(1, 'MM1001', 'M001', 'Polska', 'Warszawa', 'Korea Południowa', 'Seul', 7740, 'Lotnisko Chopina', 'Incheon International Airport', 'Incheon International Airport', 'Lotnisko Chopina', '2025-06-09', '2025-06-23', '15:20:00', '08:50:00', '15:20:00', '18:50:00', '10:30:00', 1, 300, 302, 3124.00, 10898.00, 22263.00, 999.99, 999.99, 'https://www.cestee.pl/images/41/11/14111-1200.jpg'),
 (2, 'MM1002', 'M002', 'Polska', 'Warszawa', 'Australia', 'Sydney', 16000, 'Lotnisko Chopina', ' Sydney Kingsford Smith Airport', ' Sydney Kingsford Smith Airport', 'Lotnisko Chopina', '2025-08-04', '2025-08-25', '20:00:00', '15:30:00', '15:20:00', '18:50:00', '23:00:00', 2, 302, 303, 8185.00, 17634.00, 25923.00, 999.99, 8185.00, 'https://www.hilton.com/im/en/NoHotel/18167842/shutterstock-523437463.jpg?impolicy=crop&cw=4200&ch=2800&gravity=NorthWest&xposition=0&yposition=0&rw=1280&rh=856');
 
 -- --------------------------------------------------------
@@ -142,8 +143,7 @@ INSERT INTO `rezerwacje` (`id_rezerwacji`, `id_lotu`, `imie`, `nazwisko`, `dataU
 (1, 2, 'Ts', 'Pmo', '2025-04-19', 'Nigeria', 'Portugalia', '1', '1', '1', 'tspmo@gmail.com', 2, 'klasa ekonomiczna', '2025-04-19 20:02:42', 'jedna strona', 999.99),
 (2, 1, 'Herakles', 'Herkules', '2025-04-19', 'Portugalia', 'Nigeria', '245987651', '245987651', '245987651', 'herakles@gmail.com', 3, 'pierwsza klasa', '2025-04-20 12:49:34', 'dwie strony', 22263.00),
 (3, 1, 'Ares', 'M', '2025-04-19', 'Portugalia', 'Nigeria', '456789876', '456789876', '456789876', 'herakles@gmail.com', 3, 'pierwsza klasa', '2025-04-20 12:49:34', 'dwie strony', 22263.00),
-(4, 1, 'Test', 'Ytfvgehbcj', '2025-04-19', 'Polska', 'Mińska 25', '456986143', '456986143', '456986143', 'test@gmail.com', 4, 'klasa ekonomiczna', '2025-04-20 12:56:56', 'dwie strony', 3124.00),
-(5, 1, 'Ts', 'Pmo', '2025-04-19', 'Nigeria', 'Portugalia', '1', '1', '1', 'tspmo@gmail.com', 2, 'klasa ekonomiczna', '2025-04-20 13:08:39', 'jedna strona', 999.99);
+(4, 1, 'Test', 'Ytfvgehbcj', '2025-04-19', 'Polska', 'Mińska 25', '456986143', '456986143', '456986143', 'test@gmail.com', 4, 'klasa ekonomiczna', '2025-04-20 12:56:56', 'dwie strony', 3124.00);
 
 -- --------------------------------------------------------
 
@@ -234,7 +234,7 @@ ALTER TABLE `uzytkownicy`
 -- AUTO_INCREMENT for table `kontakt`
 --
 ALTER TABLE `kontakt`
-  MODIFY `id_wiadomosci` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_wiadomosci` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `loty`

@@ -4,12 +4,10 @@ const Footer = () => {
   const [isElectron, setIsElectron] = useState(false);
 
   useEffect(() => {
-    // Sprawdzamy, czy aplikacja działa w Electronie
     if (window && window.navigator.userAgent.toLowerCase().includes('electron')) {
       setIsElectron(true);
     }
   }, []);
-
   return (
     <footer>
       <div 
@@ -130,5 +128,4 @@ const Footer = () => {
     </footer>
   );
 };
-
 export default Footer;

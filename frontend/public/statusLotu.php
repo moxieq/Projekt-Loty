@@ -8,15 +8,12 @@ $conn = new mysqli($server, $user, $pass, $db);
 if ($conn->connect_error) {
     die("Błąd w połączeniu: " . $conn->connect_error);
 }
-
-// Pobierz dane lotów z statusami
 $query = "SELECT l.*, s.status 
           FROM loty l 
           JOIN statuslotu s ON l.id_statusuLotu = s.id_statusuLotu
           ORDER BY l.dataWylotu1, l.czasWylotu1";
 $result = $conn->query($query);
 ?>
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -35,7 +32,7 @@ $result = $conn->query($query);
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light navbar-transparent">
-        <a class="navbar-brand" href="#">MOKHINUR'S AIRLANES 
+        <a class="navbar-brand" href="http://localhost:3000/">MOKHINUR'S AIRLANES 
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plane">
             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
             <path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/>
@@ -47,7 +44,7 @@ $result = $conn->query($query);
         <div id="container1" class="collapse navbar-collapse">
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link" href="http://localhost:4200/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
+              <a class="nav-link" href=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                 <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
                 <path d="M21 21l-6 -6"/>
@@ -127,7 +124,7 @@ $result = $conn->query($query);
                     <th>Status</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="flightsTableBody">
                 <?php if ($result->num_rows > 0): ?>
                     <?php while($row = $result->fetch_assoc()): ?>
                         <?php
@@ -171,36 +168,37 @@ $result = $conn->query($query);
         </table>
     </div>
 </div>
-
 <?php
-// Zamknij połączenie
 $conn->close();
 ?>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    document.getElementById('searchButton').addEventListener('click', function() {
-        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-        const rows = document.querySelectorAll('.flight-table tbody tr');
-        
-        rows.forEach(row => {
-            const flightNumber = row.querySelector('.flight-number').textContent.toLowerCase();
-            const flightRoute = row.querySelector('.flight-route').textContent.toLowerCase();
-            
-            if (flightNumber.includes(searchTerm) || flightRoute.includes(searchTerm)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
+$(document).ready(function() {
+    function searchFlights(searchTerm) {
+        $.ajax({
+            url: 'searchFlights.php',
+            type: 'POST',
+            data: { search: searchTerm },
+            success: function(response) {
+                $('#flightsTableBody').html(response);
+            },
+            error: function(xhr, status, error) {
+                console.error("Błąd AJAX: " + status + " - " + error);
             }
         });
+    }
+    $('#searchInput').on('input', function() {
+        const searchTerm = $(this).val().trim();
+        searchFlights(searchTerm);
     });
-    
-    // Wyszukiwanie po naciśnięciu Enter
-    document.getElementById('searchInput').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            document.getElementById('searchButton').click();
+    $('#searchInput').on('keypress', function(e) {
+        if (e.which === 13) {
+            const searchTerm = $(this).val().trim();
+            searchFlights(searchTerm);
         }
     });
+});
 </script>
 </body>
 </html>

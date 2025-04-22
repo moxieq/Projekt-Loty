@@ -33,5 +33,4 @@ const FlightStatus = () => {
     </div>
   );
 };
-
 export default FlightStatus;
