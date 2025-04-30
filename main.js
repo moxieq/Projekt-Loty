@@ -4,7 +4,6 @@ const path = require('path');
 let mainWindow;
 
 function createWindow() {
-  // Utworzenie okna przeglądarki
   mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
@@ -13,8 +12,7 @@ function createWindow() {
     },
   });
 
-  // Załaduj aplikację React
-  mainWindow.loadURL('http://localhost:3000'); // Załóżmy, że React działa na porcie 3000
+  mainWindow.loadURL('http://localhost:3000');
 }
 
 app.whenReady().then(() => {
